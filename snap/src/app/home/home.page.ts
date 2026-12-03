@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton } from '@ionic/angular/standalone';
+import { Component, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonInput, IonButtons, IonItem} from '@ionic/angular/standalone';
 import { Camera, CameraDirection } from '@capacitor/camera';
+import { Preferences } from '@capacitor/preferences';
+
 
 @Component({
   selector: 'app-home',
@@ -14,15 +17,34 @@ import { Camera, CameraDirection } from '@capacitor/camera';
     IonRow,
     IonCol,
     IonImg,
-    IonButton
+    IonButton,
+    IonModal,
+    IonButtons,
+    IonInput,
+    IonItem,
+    FormsModule,
+    
     ],
 })
 export class HomePage {
+  @ViewChild(IonModal) modal!: IonModal;
+  name!: string;
+   cancel() {
+    this.modal.dismiss(null, 'cancel');
+  }
+
+  confirm() {
+    this.modal.dismiss(this.name, 'confirm');
+  }
+
   ngOnInit() {
   }
+  
+  frame = "assets/Photostrip-butterfly.png";
+  async selectFrame (url : string){
+  this.frame = url;
+  await Preferences.set({ key: 'selected_frame_url', value: url });
+}
 
-  async selectFrame(){
-    console.log("This works!")
 
   }
-}
