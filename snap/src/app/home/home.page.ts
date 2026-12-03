@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton } from '@ionic/angular/standalone';
 import { Camera, CameraDirection } from '@capacitor/camera';
 
 @Component({
@@ -10,8 +10,19 @@ import { Camera, CameraDirection } from '@capacitor/camera';
     IonToolbar, 
     IonTitle, 
     IonContent,
+    IonGrid,
+    IonRow,
+    IonCol,
+    IonImg,
+    IonButton
     ],
 })
 export class HomePage {
-  constructor() {}
+  ngOnInit() {
+  }
+
+  async selectFrame(){
+    console.log("This works!")
+
+  }
 }
