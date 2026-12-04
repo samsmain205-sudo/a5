@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonInput, IonButtons, IonItem} from '@ionic/angular/standalone';
 import { Camera, CameraDirection } from '@capacitor/camera';
@@ -26,7 +26,8 @@ import { Preferences } from '@capacitor/preferences';
     
     ],
 })
-export class HomePage {
+export class HomePage implements OnInit {
+  img: any;
   @ViewChild(IonModal) modal!: IonModal;
   name!: string;
    cancel() {
@@ -38,13 +39,30 @@ export class HomePage {
   }
 
   ngOnInit() {
+    this.initializeCamera();
   }
+
+  async initializeCamera() {
+    await Camera.requestPermissions({
+      permissions:
+       ['camera'],
+    });
+
+  }
+
+  async takePhoto() {
+    let path = await Camera.takePhoto({
+      quality: 90,      
+    });
+    this.img = path.webPath;
+  }
+
   
   frame = "assets/Photostrip-butterfly.png";
+  
   async selectFrame (url : string){
   this.frame = url;
   await Preferences.set({ key: 'selected_frame_url', value: url });
-}
-
-
+   }
   }
+  
