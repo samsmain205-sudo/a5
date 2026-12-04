@@ -1,7 +1,7 @@
 import { Component, ViewChild, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonInput, IonButtons, IonItem} from '@ionic/angular/standalone';
-import { Camera, CameraDirection } from '@capacitor/camera';
+import { Camera } from '@capacitor/camera';
 import { Preferences } from '@capacitor/preferences';
 
 
@@ -27,7 +27,7 @@ import { Preferences } from '@capacitor/preferences';
     ],
 })
 export class HomePage implements OnInit {
-  img: any;
+  photos: string[] = [];
   @ViewChild(IonModal) modal!: IonModal;
   name!: string;
    cancel() {
@@ -51,11 +51,18 @@ export class HomePage implements OnInit {
   }
 
   async takePhoto() {
+    if (this.photos.length >= 3) {
+      return; // Limit to 3 photos
+    }
+
     let path = await Camera.takePhoto({
       quality: 90,      
     });
-    this.img = path.webPath;
+    if (path.webPath) {
+      this.photos.push(path.webPath);
+    }
   }
+
 
   
   frame = "assets/Photostrip-butterfly.png";
