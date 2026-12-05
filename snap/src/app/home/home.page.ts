@@ -63,10 +63,14 @@ export class HomePage implements OnInit {
       this.photos.push(path.webPath);
     }
   }
-  selectedPhoto: string | null = null;
   
+  orderedPhotos: string[] = [];
+
+  // Made two arrays one for ordered photos and one for the selected photos. 
   selectPhoto(photo: string) {
-    this.selectedPhoto = photo;
+    if (!this.orderedPhotos.includes(photo)) {
+      this.orderedPhotos.push(photo);
+    }
   }
 
   
