@@ -3,7 +3,8 @@
     <h1>Photobooth</h1>
     <p>Ready to capture some memories?</p>
   </section>
-
+<!--npx cap open ios shortcut to run ios 
+-->
   <ion-grid>
     <ion-row>
       <ion-col>
@@ -25,44 +26,20 @@
                   </ion-toolbar>
                 </ion-header>
                 <ion-content class="ion-padding">
-                  <h2> Your frame</h2>
-                  <ion-img [src] = "frame"></ion-img>
-                  <p>{{ photos.length }} of 3 photos taken</p>
-                  <ion-button (click)="takePhoto()" [strong]="true" [disabled]="photos.length >= 3"> Take photo</ion-button>
+                  <h2>Your frame</h2>
+                  <div class="photo-comparison">
+                    <ion-img class="frame-preview" [src]="frame"></ion-img>
+                    @for (photo of photos; track $index) {
+                      <ion-img [src]="photo" (click)="selectPhoto(photo)"></ion-img>
+                    }
+                  </div>
                   
-                  <ion-grid>
-                    <ion-row>
-                      @for (photo of photos; track $index){
-                        <ion-col size="4">
-                          <ion-img [src]="photo"></ion-img>
-                        </ion-col>
-                      }
-
-                    </ion-row>
-                  </ion-grid>
-
+                  <ion-button (click)="takePhoto()" [strong]="true" [disabled]="photos.length >= 3"> Take photo</ion-button>  
+                  <p>{{ photos.length }} of 3 photos taken</p>
                 </ion-content>
               </ng-template>
             </ion-modal>
-      </ion-col>
-      <!-- <ion-col>
-        <ion-img
-          src="assets/Photostrip-butterfly.png"
-          alt="Photostrip frame decorated with butterflies"
-        ></ion-img>
-        <ion-button class="ion-margin-top" shape = "round" (click)="selectFrame()">
-            Select frame
-          </ion-button>
-      </ion-col>
-      <ion-col>
-        <ion-img
-          src="assets/Photostrip-butterfly.png"
-          alt="Photostrip frame decorated with butterflies"
-        ></ion-img>
-        <ion-button class="ion-margin-top" shape = "round" (click)="selectFrame()">
-            Select frame
-          </ion-button>
-      </ion-col> -->
+      </ion-col>      
     </ion-row>
   </ion-grid>
 </ion-content>

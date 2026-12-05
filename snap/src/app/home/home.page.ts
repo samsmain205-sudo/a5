@@ -1,6 +1,6 @@
 import { Component, ViewChild, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonInput, IonButtons, IonItem} from '@ionic/angular/standalone';
+import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonButtons} from '@ionic/angular/standalone';
 import { Camera } from '@capacitor/camera';
 import { Preferences } from '@capacitor/preferences';
 
@@ -20,8 +20,6 @@ import { Preferences } from '@capacitor/preferences';
     IonButton,
     IonModal,
     IonButtons,
-    IonInput,
-    IonItem,
     FormsModule,
     
     ],
@@ -31,7 +29,10 @@ export class HomePage implements OnInit {
   @ViewChild(IonModal) modal!: IonModal;
   name!: string;
    cancel() {
-    this.modal.dismiss(null, 'cancel');
+    this.photos = [];
+    this.modal.dismiss(null, 'cancel')
+    
+    ;
   }
 
   confirm() {
@@ -62,7 +63,11 @@ export class HomePage implements OnInit {
       this.photos.push(path.webPath);
     }
   }
-
+  selectedPhoto: string | null = null;
+  
+  selectPhoto(photo: string) {
+    this.selectedPhoto = photo;
+  }
 
   
   frame = "assets/Photostrip-butterfly.png";

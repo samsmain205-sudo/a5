@@ -12,7 +12,7 @@ ion-button {
 ion-content {
   --padding-start: 16px;
   --padding-end: 16px;
-  --background : trasnparent;
+  --background : pink;
 }
 
 .top-text {
@@ -21,4 +21,20 @@ ion-content {
   justify-content: center;
   align-items: center;
   text-align: center;
+}
+
+.photo-comparison {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.photo-comparison ion-img {
+  flex: 0 0 120px;
+}
+
+.photo-comparison .frame-preview {
+  flex-basis: 140px;
 }
