@@ -25,24 +25,23 @@ import { Preferences } from '@capacitor/preferences';
     ],
 })
 export class HomePage implements OnInit {
+
   photos: string[] = [];
   @ViewChild(IonModal) modal!: IonModal;
-  name!: string;
+
+  //Restart if user cancels
    cancel() {
     this.photos = [];
+    this.orderedPhotos = [];
     this.modal.dismiss(null, 'cancel')
-    
     ;
-  }
-
-  confirm() {
-    this.modal.dismiss(this.name, 'confirm');
   }
 
   ngOnInit() {
     this.initializeCamera();
   }
-
+  
+  // Ask for camera permisssion
   async initializeCamera() {
     await Camera.requestPermissions({
       permissions:
@@ -66,16 +65,20 @@ export class HomePage implements OnInit {
   
   orderedPhotos: string[] = [];
 
-  // Made two arrays one for ordered photos and one for the selected photos. 
+  // Made two arrays one for ordered photos and one for photos. 
   selectPhoto(photo: string) {
     if (!this.orderedPhotos.includes(photo)) {
       this.orderedPhotos.push(photo);
     }
   }
 
+  // Reset the ordered photos array if users changed mind 
+  resetOrder() {
+  this.orderedPhotos = [];
+  }
   
   frame = "assets/Photostrip-butterfly.png";
-  
+  // Save selected photo frame
   async selectFrame (url : string){
   this.frame = url;
   await Preferences.set({ key: 'selected_frame_url', value: url });
