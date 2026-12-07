@@ -3,6 +3,14 @@ ion-toolbar {
   --color: #000000; 
 }
 
+h2 {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+p {
+  font-family: 'Courier New', Courier, monospace;
+}
+
 ion-img {
   width: 100%;
   max-width: 140px;
@@ -12,7 +20,7 @@ ion-button {
   width: 100%;
   max-width: 140px;
  --background: #ffffff;
-  --color: #302634;
+ --color: #302634;
 }
 
 ion-content {
@@ -27,6 +35,7 @@ ion-content {
   justify-content: center;
   align-items: center;
   text-align: center;
+  font-family: 'Courier New', Courier, monospace;
 }
 
 .photostrip {

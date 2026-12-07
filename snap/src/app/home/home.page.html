@@ -39,7 +39,7 @@
 
             <!-- Displays selected frame -->
             <ion-content class="ion-padding">
-              <h2>Your frame</h2>
+              <h2>Your frame<br /></h2>
               <div class="photostrip">
                 @for (photo of orderedPhotos; track $index) {
                 <img [src]="photo" class="strip-photo" [class]="'slot-' + $index" />
@@ -49,6 +49,9 @@
 
               <!-- Button to take photo and display number of photos taken -->
               <ion-button (click)="takePhoto()" [strong]="true" [disabled]="photos.length >= 3">Take Photo </ion-button>
+              <ion-button (click)="restartPhotos()" [strong]="true" [disabled]="photos.length === 0"
+                >Restart Photos
+              </ion-button>
 
               <p>{{ photos.length }} of 3 photos taken</p>
 
@@ -77,6 +80,8 @@
               <ion-button (click)="resetOrder()"> Reset Order </ion-button>
 
               <p>{{ orderedPhotos.length }} of 3 photos selected</p>
+              } @if (orderedPhotos.length === 3) {
+              <ion-button (click)="savePhotos()"> Save Frame </ion-button>
               }
             </ion-content>
           </ng-template>

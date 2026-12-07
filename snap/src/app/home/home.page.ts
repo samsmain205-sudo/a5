@@ -76,6 +76,10 @@ export class HomePage implements OnInit {
   resetOrder() {
   this.orderedPhotos = [];
   }
+
+  restartPhotos(){
+    this.photos = [];
+  }
   
   frame = "assets/Photostrip-butterfly.png";
   // Save selected photo frame
@@ -83,5 +87,10 @@ export class HomePage implements OnInit {
   this.frame = url;
   await Preferences.set({ key: 'selected_frame_url', value: url });
    }
+
+   savePhotos(){
+    return;
+   }
+
   }
   
