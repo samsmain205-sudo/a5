@@ -88,9 +88,26 @@ export class HomePage implements OnInit {
   await Preferences.set({ key: 'selected_frame_url', value: url });
    }
 
-   savePhotos(){
-    return;
-   }
+  savedFrames: any[] = [];
+  savePhotos(){
+    const saved = sessionStorage.getItem('savedFrames');
 
+    if (saved) {
+      this.savedFrames = JSON.parse(saved);
+    }
+
+    this.savedFrames.push({
+      frame: this.frame,
+      photos: [...this.orderedPhotos]
+    });
+
+    sessionStorage.setItem(
+      'savedFrames',
+      JSON.stringify(this.savedFrames)
+    );
+
+    console.log("Frame saved!", this.savedFrames);
   }
+}
+
   
