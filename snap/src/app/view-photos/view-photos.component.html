@@ -23,13 +23,13 @@
     <ion-row>
       @for (saved of savedFrames; track $index) {
         <ion-col size="6">
-          <div class="photostrip">
+          <div class="photostrip" #strip>
             @for (photo of saved.photos; track $index) {
               <img [src]="photo" class="strip-photo" [class]="'slot-' + $index" />
             }
-
             <img class="frame-preview" [src]="saved.frame" />
           </div>
+          <button class="save-button" (click)="savePhoto(strip)">Save Photo</button>
         </ion-col>
       }
     </ion-row>
