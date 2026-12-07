@@ -1,0 +1,86 @@
+// Same styling as home css 
+ion-toolbar {
+  --background: #ffffff;
+  --color: #000000; 
+}
+
+h2 {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+p {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+ion-img {
+  width: 100%;
+  max-width: 140px;
+}
+
+ion-button {
+  width: 100%;
+  max-width: 140px;
+ --background: #ffffff;
+ --color: #302634;
+}
+
+ion-content {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --background : pink;
+}
+
+.top-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.photostrip {
+  position: relative;
+  width: 200px;
+  height: 480px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+
+.photostrip .frame-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.photostrip .strip-photo {
+  position: absolute;
+  width: 80%;
+  height: 25%;
+  left: 10%;
+  object-fit: cover;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+
+.slot-0 {
+  top: 5.8333%;
+}
+
+.slot-1 {
+  top: 34.8611%;
+}
+
+.slot-2 {
+  top: 63.8889%;
+}
