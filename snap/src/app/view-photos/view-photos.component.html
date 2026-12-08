@@ -15,6 +15,7 @@
   @if (savedFrames.length === 0) {
     <p>Create a frame first to display memories!</p>
   }
+
   <!-- Displayed saved frames and css class each slot -->
   <!-- Same logic as home page html-->
   <ion-grid>
@@ -25,7 +26,9 @@
             @for (photo of saved.photos; track $index) {
               <img [src]="photo" class="strip-photo" [class]="'slot-' + $index" />
             }
-            <img class="frame-preview" [src]="saved.frame" />
+            <ion-row>
+              <img class="frame-preview" [src]="saved.frame" />
+            </ion-row>
           </div>
           <button class="save-button" (click)="savePhoto(strip)">Save Photo</button>
         </ion-col>

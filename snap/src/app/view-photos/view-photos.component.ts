@@ -1,7 +1,7 @@
 import html2canvas from 'html2canvas';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import {  IonGrid, IonRow, IonCol, IonHeader, IonToolbar, IonTitle, IonContent, IonButton} from '@ionic/angular/standalone';
 
 @Component({
@@ -20,8 +20,9 @@ import {  IonGrid, IonRow, IonCol, IonHeader, IonToolbar, IonTitle, IonContent, 
   ],
 })
 export class ViewPhotosComponent implements OnInit {
-  constructor() {}
+  constructor(private changeDetector: ChangeDetectorRef) {}
   savedFrames: any[] = [];
+
 
   async savePhoto(divel: HTMLElement) {
   const canvas = await html2canvas(divel);
@@ -39,6 +40,7 @@ export class ViewPhotosComponent implements OnInit {
   });
 }
 
+// Load saved frames from session storage when the component initializes
   ngOnInit() {
     this.viewframes();
   }
@@ -50,11 +52,12 @@ export class ViewPhotosComponent implements OnInit {
 
   const saved = sessionStorage.getItem('savedFrames');
 
-  if (saved) {
+   if (saved) {
     this.savedFrames = JSON.parse(saved);
+  } else {
+    this.savedFrames = [];
   }
-    console.log('Saved frames length:', this.savedFrames.length);
-  console.log('Saved frames:', this.savedFrames);
+    this.changeDetector.markForCheck();
 
   }
 }
