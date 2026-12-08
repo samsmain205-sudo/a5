@@ -31,8 +31,12 @@
         <ion-button shape="round" (click)="selectFrame('assets/Photostrip-bella.png')">Select frame</ion-button>
       </ion-col>
       <ion-col>
-        <ion-img src="assets/Photostrip-hamster.png" alt="Photostrip frame decorated with hamsters"></ion-img>
-        <ion-button shape="round" (click)="selectFrame('assets/Photostrip-hamster.png')">Select frame</ion-button>
+        <ion-img src="assets/Photostrip-hamsters.png" alt="Photostrip frame decorated with hamsters"></ion-img>
+        <ion-button shape="round" (click)="selectFrame('assets/Photostrip-hamsters.png')">Select frame</ion-button>
+      </ion-col>
+      <ion-col>
+        <ion-img src="assets/Photostrip-celebs.png" alt="Photostrip frame decorated with celebs"></ion-img>
+        <ion-button shape="round" (click)="selectFrame('assets/Photostrip-celebs.png')">Select frame</ion-button>
       </ion-col>
     </ion-row>
     <!-- Grid for photobooth frame and button to select frame -->
@@ -82,7 +86,7 @@
                 <ion-img [src]="photo" (click)="selectPhoto(photo)"> </ion-img>
 
                 @if (orderedPhotos.includes(photo)) {
-                <p>Position: {{ orderedPhotos.indexOf(photo)}}</p>
+                <p>Position: {{ orderedPhotos.indexOf(photo) + 1 }}</p>
                 }
               </ion-col>
               }
@@ -93,10 +97,16 @@
           @if (photos.length === 3) {
           <ion-button (click)="resetOrder()"> Reset Order </ion-button>
           <ion-button (click)="savePhotos()" [disabled]="orderedPhotos.length !== 3"> Save Frame</ion-button>
-          <p>{{ orderedPhotos.length + 1 }} of 3 photos selected</p>
+          <p>{{ orderedPhotos.length}} of 3 photos selected</p>
           }
         </ion-content>
       </ng-template>
     </ion-modal>
+    <ion-toast
+      [isOpen]="isToastOpen"
+      message="Frame saved successfully! To view frame go to album"
+      [duration]="3000"
+      class="custom-toast"
+    ></ion-toast>
   </ion-grid>
 </ion-content>

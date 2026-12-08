@@ -25,7 +25,7 @@ ion-button {
   max-width: 140px;
  --background: #ffffff;
  --color: #302634;
- --background-activated: #pink;
+ --background-activated: rgb(193, 108, 122);
 }
 
 ion-content {
@@ -89,4 +89,13 @@ ion-content {
 
 .slot-2 {
   top: 63.8889%;
+}
+
+ion-toast.custom-toast {
+  --background: rgb(250, 122, 143);
+  --color: #ffffff;
+}
+
+ion-toast.custom-toast::part(message) {
+  font-style: italic;
 }

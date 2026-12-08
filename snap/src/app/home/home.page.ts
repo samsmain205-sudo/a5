@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, ViewChild, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonButtons} from '@ionic/angular/standalone';
+import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonButtons, IonToast} from '@ionic/angular/standalone';
 import { Camera } from '@capacitor/camera';
 import { Preferences } from '@capacitor/preferences';
 
@@ -21,21 +21,22 @@ import { Preferences } from '@capacitor/preferences';
     IonModal,
     IonButtons,
     FormsModule,
-    
+    IonToast
     ],
 })
 export class HomePage implements OnInit {
 
   constructor(private changeDetector: ChangeDetectorRef) {}
+  isToastOpen = false;
 
   photos: string[] = [];
   @ViewChild(IonModal) modal!: IonModal;
 
   //Restart if user cancels
-   cancel() {
+   async cancel() {
     this.photos = [];
     this.orderedPhotos = [];
-    this.modal.dismiss(null, 'cancel');
+    await this.modal.dismiss(null, 'cancel');
   }
 
   ngOnInit() {
@@ -93,7 +94,7 @@ export class HomePage implements OnInit {
    }
 
   savedFrames: any[] = [];
-  savePhotos(){
+  async savePhotos(){
     if (this.orderedPhotos.length === 3) {
     const saved = sessionStorage.getItem('savedFrames');
 
@@ -114,7 +115,9 @@ export class HomePage implements OnInit {
     );
 
 
-    this.cancel();
+    await this.cancel();
+    this.isToastOpen = true;
+    this.changeDetector.markForCheck();
     } else {
     console.log('Please select exactly 3 photos.');
   }
