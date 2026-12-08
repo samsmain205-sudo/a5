@@ -86,6 +86,7 @@ export class HomePage implements OnInit {
   async selectFrame (url : string){
   this.frame = url;
   await Preferences.set({ key: 'selected_frame_url', value: url });
+  this.modal.present();
    }
 
   savedFrames: any[] = [];

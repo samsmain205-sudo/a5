@@ -18,75 +18,77 @@
     <ion-row>
       <ion-col>
         <ion-img src="assets/Photostrip-butterfly.png" alt="Photostrip frame decorated with butterflies "></ion-img>
-        <ion-button id="open-modal" shape="round" (click)="selectFrame('assets/Photostrip-butterfly.png')"
-          >Select frame</ion-button
-        >
-        <!-- Grid for photobooth frame and button to select frame -->
-
-        <!-- Once frame selected open modal-->
-        <ion-modal trigger="open-modal">
-          <ng-template>
-            <!-- Header for modal with cancel button -->
-            <ion-header>
-              <ion-toolbar>
-                <ion-buttons slot="start">
-                  <ion-button (click)="cancel()">Cancel</ion-button>
-                </ion-buttons>
-                <ion-title>Snap!</ion-title>
-              </ion-toolbar>
-            </ion-header>
-            <!-- Header for modal with cancel button -->
-
-            <!-- Displays selected frame -->
-            <ion-content class="ion-padding">
-              <h2>Your frame<br /></h2>
-              <div class="photostrip">
-                @for (photo of orderedPhotos; track $index) {
-                <img [src]="photo" class="strip-photo" [class]="'slot-' + $index" />
-                }
-                <img class="frame-preview" [src]="frame" />
-              </div>
-
-              <!-- Button to take photo and display number of photos taken -->
-              <ion-button (click)="takePhoto()" [strong]="true" [disabled]="photos.length >= 3">Take Photo </ion-button>
-              <ion-button (click)="restartPhotos()" [strong]="true" [disabled]="photos.length === 0"
-                >Restart Photos
-              </ion-button>
-
-              <p>{{ photos.length }} of 3 photos taken</p>
-
-              @if (photos.length === 3) {
-              <h2>Choose your photo order</h2>
-              <p>Tap the pictures in the order you want them to appear.</p>
-              }
-
-              <!-- Displays photos taken in a grid and allows user to select order -->
-              <ion-grid>
-                <ion-row>
-                  @for (photo of photos; track $index) {
-                  <ion-col size="4">
-                    <ion-img [src]="photo" (click)="selectPhoto(photo)"> </ion-img>
-
-                    @if (orderedPhotos.includes(photo)) {
-                    <p>Position: {{ orderedPhotos.indexOf(photo) + 1 }}</p>
-                    }
-                  </ion-col>
-                  }
-                </ion-row>
-              </ion-grid>
-
-              <!-- Button to reset photo order -->
-              @if (photos.length === 3) {
-              <ion-button (click)="resetOrder()"> Reset Order </ion-button>
-
-              <p>{{ orderedPhotos.length }} of 3 photos selected</p>
-              } @if (orderedPhotos.length === 3) {
-              <ion-button (click)="savePhotos()"> Save Frame </ion-button>
-              }
-            </ion-content>
-          </ng-template>
-        </ion-modal>
+        <ion-button shape="round" (click)="selectFrame('assets/Photostrip-butterfly.png')">Select frame</ion-button>
+      </ion-col>
+      <ion-col>
+        <ion-img src="assets/Photostrip-bella.png" alt="Photostrip frame decorated with dogs"></ion-img>
+        <ion-button shape="round" (click)="selectFrame('assets/Photostrip-bella.png')">Select frame</ion-button>
       </ion-col>
     </ion-row>
+    <!-- Grid for photobooth frame and button to select frame -->
+
+    <!-- Once frame selected open modal-->
+    <ion-modal>
+      <ng-template>
+        <!-- Header for modal with cancel button -->
+        <ion-header>
+          <ion-toolbar>
+            <ion-buttons slot="start">
+              <ion-button (click)="cancel()">Cancel</ion-button>
+            </ion-buttons>
+            <ion-title>Snap!</ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <!-- Header for modal with cancel button -->
+
+        <!-- Displays selected frame -->
+        <ion-content class="ion-padding">
+          <h2>Your frame<br /></h2>
+          <div class="photostrip">
+            @for (photo of orderedPhotos; track $index) {
+            <img [src]="photo" class="strip-photo" [class]="'slot-' + $index" />
+            }
+            <img class="frame-preview" [src]="frame" />
+          </div>
+
+          <!-- Button to take photo and display number of photos taken -->
+          <ion-button (click)="takePhoto()" [strong]="true" [disabled]="photos.length >= 3">Take Photo </ion-button>
+          <ion-button (click)="restartPhotos()" [strong]="true" [disabled]="photos.length === 0"
+            >Restart Photos
+          </ion-button>
+
+          <p>{{ photos.length }} of 3 photos taken</p>
+
+          @if (photos.length === 3) {
+          <h2>Choose your photo order</h2>
+          <p>Tap the pictures in the order you want them to appear.</p>
+          }
+
+          <!-- Displays photos taken in a grid and allows user to select order -->
+          <ion-grid>
+            <ion-row>
+              @for (photo of photos; track $index) {
+              <ion-col size="4">
+                <ion-img [src]="photo" (click)="selectPhoto(photo)"> </ion-img>
+
+                @if (orderedPhotos.includes(photo)) {
+                <p>Position: {{ orderedPhotos.indexOf(photo) + 1 }}</p>
+                }
+              </ion-col>
+              }
+            </ion-row>
+          </ion-grid>
+
+          <!-- Button to reset photo order -->
+          @if (photos.length === 3) {
+          <ion-button (click)="resetOrder()"> Reset Order </ion-button>
+
+          <p>{{ orderedPhotos.length }} of 3 photos selected</p>
+          } @if (orderedPhotos.length === 3) {
+          <ion-button (click)="savePhotos()"> Save Frame </ion-button>
+          }
+        </ion-content>
+      </ng-template>
+    </ion-modal>
   </ion-grid>
 </ion-content>
