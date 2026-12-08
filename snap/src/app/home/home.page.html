@@ -30,6 +30,10 @@
         <ion-img src="assets/Photostrip-bella.png" alt="Photostrip frame decorated with dogs"></ion-img>
         <ion-button shape="round" (click)="selectFrame('assets/Photostrip-bella.png')">Select frame</ion-button>
       </ion-col>
+      <ion-col>
+        <ion-img src="assets/Photostrip-hamster.png" alt="Photostrip frame decorated with hamsters"></ion-img>
+        <ion-button shape="round" (click)="selectFrame('assets/Photostrip-hamster.png')">Select frame</ion-button>
+      </ion-col>
     </ion-row>
     <!-- Grid for photobooth frame and button to select frame -->
 
@@ -88,10 +92,8 @@
           <!-- Button to reset photo order -->
           @if (photos.length === 3) {
           <ion-button (click)="resetOrder()"> Reset Order </ion-button>
-
-          <p>{{ orderedPhotos.length }} of 3 photos selected</p>
-          } @if (orderedPhotos.length === 3) {
           <ion-button (click)="savePhotos()" [disabled]="orderedPhotos.length !== 3"> Save Frame</ion-button>
+          <p>{{ orderedPhotos.length + 1 }} of 3 photos selected</p>
           }
         </ion-content>
       </ng-template>

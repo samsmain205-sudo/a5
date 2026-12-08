@@ -17,11 +17,12 @@
   <section class="top-text">
     <h1>Album</h1>
     <p>A trip down memory lane</p>
+
+    <!-- if no frames were found -->
+    @if (savedFrames.length === 0) {
+      <p>Create a frame first to display memories!</p>
+    }
   </section>
-  <!-- if no frames were found -->
-  @if (savedFrames.length === 0) {
-    <p>Create a frame first to display memories!</p>
-  }
   <!-- Displayed saved frames and css class each slot -->
   <!-- Same logic as home page html-->
   <ion-grid>
@@ -36,7 +37,7 @@
               <img class="frame-preview" [src]="saved.frame" />
             </ion-row>
           </div>
-          <ion-button shape="round" (click)="savePhoto(strip)">Save Photo</ion-button>
+          <ion-button shape="round" (click)="savePhoto(strip)">Share Photo</ion-button>
         </ion-col>
       }
     </ion-row>
