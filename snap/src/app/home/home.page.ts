@@ -33,8 +33,7 @@ export class HomePage implements OnInit {
    cancel() {
     this.photos = [];
     this.orderedPhotos = [];
-    this.modal.dismiss(null, 'cancel')
-    ;
+    this.modal.dismiss(null, 'cancel');
   }
 
   ngOnInit() {
@@ -79,6 +78,7 @@ export class HomePage implements OnInit {
 
   restartPhotos(){
     this.photos = [];
+    this.orderedPhotos = [];
   }
   
   frame = "assets/Photostrip-butterfly.png";
@@ -91,10 +91,13 @@ export class HomePage implements OnInit {
 
   savedFrames: any[] = [];
   savePhotos(){
+    if (this.orderedPhotos.length === 3) {
     const saved = sessionStorage.getItem('savedFrames');
 
     if (saved) {
       this.savedFrames = JSON.parse(saved);
+    } else {
+      this.savedFrames = [];
     }
 
     this.savedFrames.push({
@@ -107,8 +110,9 @@ export class HomePage implements OnInit {
       JSON.stringify(this.savedFrames)
     );
 
-    console.log("Frame saved!", this.savedFrames);
-  }
-}
 
-  
+    this.cancel();
+    } else {
+    console.log('Please select exactly 3 photos.');
+  }
+}}

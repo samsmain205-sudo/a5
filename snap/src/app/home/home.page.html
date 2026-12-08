@@ -12,7 +12,6 @@
     <p>Ready to capture some memories?</p>
   </section>
   <!-- Title for photobooth-->
-
   <!-- Grid for photobooth frame and button to select frame -->
   <ion-grid>
     <ion-row>
@@ -72,7 +71,7 @@
                 <ion-img [src]="photo" (click)="selectPhoto(photo)"> </ion-img>
 
                 @if (orderedPhotos.includes(photo)) {
-                <p>Position: {{ orderedPhotos.indexOf(photo) + 1 }}</p>
+                <p>Position: {{ orderedPhotos.indexOf(photo)}}</p>
                 }
               </ion-col>
               }
@@ -85,7 +84,7 @@
 
           <p>{{ orderedPhotos.length }} of 3 photos selected</p>
           } @if (orderedPhotos.length === 3) {
-          <ion-button (click)="savePhotos()"> Save Frame </ion-button>
+          <ion-button (click)="savePhotos()" [disabled]="orderedPhotos.length !== 3"> Save Frame</ion-button>
           }
         </ion-content>
       </ng-template>
