@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonHeader, IonModal, IonToolbar, IonTitle, IonContent, IonGrid, IonRow, IonCol, IonImg,IonButton, IonButtons} from '@ionic/angular/standalone';
 import { Camera } from '@capacitor/camera';
@@ -25,6 +25,8 @@ import { Preferences } from '@capacitor/preferences';
     ],
 })
 export class HomePage implements OnInit {
+
+  constructor(private changeDetector: ChangeDetectorRef) {}
 
   photos: string[] = [];
   @ViewChild(IonModal) modal!: IonModal;
@@ -59,6 +61,7 @@ export class HomePage implements OnInit {
     });
     if (path.webPath) {
       this.photos.push(path.webPath);
+      this.changeDetector.markForCheck();
     }
   }
   
