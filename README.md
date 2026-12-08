@@ -5,6 +5,7 @@ Names: Samantha Ramirez-Alejo
 Emails: sramir15@uci.edu
 
 Note: the README template uses the word "app" to mean the "website" OR "mobile app" you build for this project.
+NOTE: Demo video under snap --> src --> assests might need to play in quicktime or finder to see it properly since it's a long video (1 min and a half)
 
 ## Project Basics
 1. What framework(s) did you use?
