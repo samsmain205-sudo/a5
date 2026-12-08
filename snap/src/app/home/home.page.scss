@@ -4,11 +4,15 @@ ion-toolbar {
 }
 
 h2 {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
 }
 
 p {
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 ion-img {
@@ -35,7 +39,9 @@ ion-content {
   justify-content: center;
   align-items: center;
   text-align: center;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .photostrip {
