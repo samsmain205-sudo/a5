@@ -40,11 +40,21 @@ export class ViewPhotosComponent implements OnInit {
 }
 
   ngOnInit() {
+    this.viewframes();
+  }
+  ionViewWillEnter() {
+    this.viewframes();
+  }
   
+  viewframes() {
+
   const saved = sessionStorage.getItem('savedFrames');
 
   if (saved) {
     this.savedFrames = JSON.parse(saved);
   }
+    console.log('Saved frames length:', this.savedFrames.length);
+  console.log('Saved frames:', this.savedFrames);
+
   }
 }
